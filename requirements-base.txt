@@ -1,0 +1,9 @@
+fastapi==0.116.1
+huggingface-hub==0.34.4
+numpy==2.2.6
+pydantic==2.11.7
+pytest==8.4.1
+safetensors==0.6.2
+tokenizers==0.21.4
+transformers==4.55.2
+uvicorn[standard]==0.35.0

@@ -1,0 +1,125 @@
+<section class="workspace route-surface">
+  <article class="card composer">
+    <header>
+      <div>
+        <span class="card-kicker">Input</span>
+        <h2>Generation settings</h2>
+      </div>
+      <div class="actions">
+        <button type="button" class="quiet" @click="{loadExample()}">Example</button>
+        <button type="button" class="quiet" @click="{reset()}">Reset</button>
+      </div>
+    </header>
+
+    <label for="prompt">Prompt</label>
+    <textarea
+      id="prompt"
+      w-ref="{promptInput}"
+      rows="8"
+      maxlength="4000"
+      placeholder="Describe the future of trustworthy AI..."
+    >{{initialPrompt}}</textarea>
+
+    <div class="key-row">
+      <label for="secret-key">Secret key</label>
+      <button type="button" class="text-button" @click="{generateKey()}">
+        <span aria-hidden="true">↻</span> Generate random key
+      </button>
+    </div>
+    <div class="secret-wrap">
+      <input
+        id="secret-key"
+        w-ref="{secretInput}"
+        type="password"
+        autocomplete="off"
+        value="{{initialKey}}"
+        placeholder="Enter a private detection key"
+      />
+      <button
+        type="button"
+        class="reveal"
+        @click="{toggleKeyVisibility()}"
+        aria-label="Show or hide secret key"
+      >{{keyToggleLabel}}</button>
+    </div>
+
+    <div class="control-grid">
+      <div>
+        <label for="temperature">Temperature <output>{{temperature}}</output></label>
+        <input
+          id="temperature"
+          type="range"
+          min="0.2"
+          max="1.5"
+          step="0.1"
+          value="{{temperature}}"
+          @input="{onTemperature(e)}"
+        />
+        <small>Higher values increase variation.</small>
+      </div>
+      <div>
+        <label for="max-tokens">Max new tokens <output>{{maxTokens}}</output></label>
+        <input
+          id="max-tokens"
+          type="range"
+          min="16"
+          max="256"
+          step="8"
+          value="{{maxTokens}}"
+          @input="{onMaxTokens(e)}"
+        />
+        <small>CPU-friendly output length.</small>
+      </div>
+    </div>
+
+    <if condition="errorMessage">
+      <p class="error" role="alert">{{errorMessage}}</p>
+    </if>
+
+    <button
+      type="button"
+      class="primary"
+      @click="{generate()}"
+      ?disabled="{{isLoading}}"
+    >
+      <span class="button-icon" aria-hidden="true">✦</span>
+      <if condition="!isLoading">Generate watermarked text</if>
+      <if condition="isLoading">Sampling tokens locally…</if>
+    </button>
+  </article>
+
+  <article class="card output-card" ?data-ready="{{hasOutput}}">
+    <header>
+      <div>
+        <span class="card-kicker">Output</span>
+        <h2>Signed model response</h2>
+      </div>
+      <button
+        type="button"
+        class="copy"
+        @click="{copyOutput()}"
+        ?disabled="{{!hasOutput}}"
+      >{{copyLabel}}</button>
+    </header>
+
+    <div class="output-body" aria-live="polite" ?data-loading="{{isLoading}}">
+      <if condition="!hasOutput">
+        <div class="empty-state">
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <h3>Your watermarked text appears here</h3>
+          <p>The pattern is invisible to readers but measurable with the same key.</p>
+        </div>
+      </if>
+      <if condition="hasOutput">
+        <p class="generated-text">{{generatedText}}</p>
+      </if>
+    </div>
+
+    <div class="metadata">
+      <div><span>Model</span><strong>{{modelName}}</strong></div>
+      <div><span>Green fraction</span><strong>{{greenFractionLabel}}</strong></div>
+      <div><span>Logit bias</span><strong>{{logitBiasLabel}}</strong></div>
+      <div><span>Generated</span><strong>{{generatedTokenLabel}}</strong></div>
+    </div>
+  </article>
+</section>

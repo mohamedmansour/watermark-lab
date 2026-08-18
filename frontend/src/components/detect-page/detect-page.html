@@ -1,0 +1,135 @@
+<section class="workspace route-surface">
+  <article class="card input-card">
+    <header>
+      <div>
+        <span class="card-kicker">Analyze</span>
+        <h2>Text under inspection</h2>
+      </div>
+      <div class="actions">
+        <button type="button" class="quiet" @click="{loadExample()}">Example</button>
+        <button type="button" class="quiet" @click="{reset()}">Reset</button>
+      </div>
+    </header>
+
+    <label for="detect-text">Text</label>
+    <textarea
+      id="detect-text"
+      w-ref="{textInput}"
+      rows="10"
+      maxlength="20000"
+      placeholder="Paste generated text here..."
+    >{{initialDetectText}}</textarea>
+
+    <label for="detect-key">Secret key</label>
+    <input
+      id="detect-key"
+      w-ref="{keyInput}"
+      type="password"
+      autocomplete="off"
+      value="{{initialKey}}"
+      placeholder="Use the key from generation"
+    />
+
+    <if condition="errorMessage">
+      <p class="error" role="alert">{{errorMessage}}</p>
+    </if>
+
+    <button
+      type="button"
+      class="primary"
+      @click="{detect()}"
+      ?disabled="{{isLoading}}"
+    >
+      <span aria-hidden="true">◎</span>
+      <if condition="!isLoading">Analyze watermark</if>
+      <if condition="isLoading">Reconstructing token lists…</if>
+    </button>
+
+    <details>
+      <summary>How should I interpret this?</summary>
+      <p>
+        A large positive z-score means the text contains more green tokens than
+        the null hypothesis expects. Short text has less statistical power, and
+        edits or paraphrasing weaken the signal.
+      </p>
+    </details>
+  </article>
+
+  <article class="card results-card" ?data-ready="{{hasResult}}">
+    <header>
+      <div>
+        <span class="card-kicker">Evidence</span>
+        <h2>Detection report</h2>
+      </div>
+      <span class="verdict" ?data-detected="{{detected}}">{{verdictLabel}}</span>
+    </header>
+
+    <if condition="!hasResult">
+      <div class="empty-state">
+        <span class="radar" aria-hidden="true"><i></i></span>
+        <h3>No analysis yet</h3>
+        <p>Your statistical signal and token map will appear here.</p>
+      </div>
+    </if>
+
+    <if condition="hasResult">
+      <div class="score-grid">
+        <div class="confidence">
+          <span>Confidence</span>
+          <strong>{{confidenceLabel}}</strong>
+          <small>one-sided significance</small>
+        </div>
+        <div class="z-panel">
+          <div><span>Z-score</span><strong>{{zScoreLabel}}</strong></div>
+          <meter min="-4" max="8" low="1" high="4" optimum="8" value="{{zScore}}"></meter>
+          <small>Detection threshold: z ≥ {{thresholdLabel}}</small>
+        </div>
+      </div>
+
+      <div class="ratio-panel">
+        <header>
+          <span>Observed green ratio</span>
+          <strong>{{observedRatioLabel}}</strong>
+        </header>
+        <div class="ratio-track">
+          <span class="expected-marker" title="Expected under no watermark"></span>
+          <progress max="100" value="{{observedPercent}}">{{observedRatioLabel}}</progress>
+        </div>
+        <div class="ratio-labels">
+          <span>0%</span><span>Expected {{expectedRatioLabel}}</span><span>100%</span>
+        </div>
+      </div>
+
+      <div class="token-section">
+        <header>
+          <div>
+            <span class="card-kicker">Token map</span>
+            <h3>Contextual classification</h3>
+          </div>
+          <div class="legend">
+            <span><i class="green-dot"></i> Green</span>
+            <span><i class="red-dot"></i> Red</span>
+          </div>
+        </header>
+        <div class="tokens" aria-label="Per-token watermark analysis">
+          <for each="token in tokens">
+            <span
+              key="{{token.index}}"
+              class="token"
+              ?data-green="{{token.is_green}}"
+              ?data-analyzed="{{token.analyzed}}"
+              title="{{token.detail}}"
+            >{{token.text}}</span>
+          </for>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><span>Tokens tested</span><strong>{{analyzedTokenLabel}}</strong></div>
+        <div><span>Green tokens</span><strong>{{greenTokenLabel}}</strong></div>
+        <div><span>p-value</span><strong>{{pValueLabel}}</strong></div>
+        <div><span>Key fingerprint</span><strong>{{keyFingerprint}}</strong></div>
+      </div>
+    </if>
+  </article>
+</section>

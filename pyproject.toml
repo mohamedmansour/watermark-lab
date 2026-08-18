@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watermark-lab"
+version = "1.0.0"
+description = "Educational key-based statistical LLM text watermarking demo"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.116.1",
+  "huggingface-hub==0.34.4",
+  "numpy==2.2.6",
+  "pydantic==2.11.7",
+  "safetensors==0.6.2",
+  "tokenizers==0.21.4",
+  "torch>=2.7,<3",
+  "transformers==4.55.2",
+  "uvicorn[standard]==0.35.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

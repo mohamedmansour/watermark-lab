@@ -1,0 +1,7 @@
+.git
+.venv
+node_modules
+.webui-src
+backend/native
+__pycache__
+.pytest_cache

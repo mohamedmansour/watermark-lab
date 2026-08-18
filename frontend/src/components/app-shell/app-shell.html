@@ -1,0 +1,40 @@
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Watermark Lab home">
+    <span class="brand-mark" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span>
+      <strong>Watermark Lab</strong>
+      <small>Statistical provenance, made visible</small>
+    </span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="/" ?data-current="{{isGeneratePage}}">
+      <span class="nav-index">01</span> Generate
+    </a>
+    <a href="/detect" ?data-current="{{isDetectPage}}">
+      <span class="nav-index">02</span> Detect
+    </a>
+    <a href="/about" ?data-current="{{isAboutPage}}">
+      <span class="nav-index">03</span> About
+    </a>
+  </nav>
+  <span class="local-pill"><i></i> Local inference</span>
+</header>
+
+<main>
+  <outlet></outlet>
+</main>
+
+<footer>
+  <p>
+    Educational implementation inspired by Kirchenbauer et al. and
+    SynthID-Text. It demonstrates the class of key-based statistical
+    watermarking techniques publicly associated with modern LLM systems; it is
+    not Anthropic or Google production code.
+  </p>
+  <span>Runs locally · secrets never leave your machine</span>
+</footer>

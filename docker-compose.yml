@@ -1,0 +1,19 @@
+services:
+  watermark-lab:
+    image: ghcr.io/mohamedmansour/watermark-lab:latest
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MODEL_NAME: distilgpt2
+      MODEL_DEVICE: cpu
+      WATERMARK_GREEN_FRACTION: "0.25"
+      WATERMARK_LOGIT_BIAS: "2.0"
+      WATERMARK_Z_THRESHOLD: "4.0"
+    volumes:
+      - huggingface-cache:/models/huggingface
+    restart: unless-stopped
+
+volumes:
+  huggingface-cache:

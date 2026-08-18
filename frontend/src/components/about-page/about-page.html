@@ -1,0 +1,84 @@
+<section class="about route-surface">
+  <header class="intro">
+    <div>
+      <span class="eyebrow">About the experiment</span>
+      <h1>An invisible signal hidden in <em>token choices.</em></h1>
+    </div>
+    <p>
+      Watermark Lab demonstrates how a secret key can gently influence text
+      generation and leave behind a statistical pattern that authorized
+      detectors can measure.
+    </p>
+  </header>
+
+  <div class="principles">
+    <article>
+      <span class="step">01</span>
+      <div>
+        <h2>Seed from context</h2>
+        <p>
+          The secret key and previous token create a repeatable random seed for
+          every generation step.
+        </p>
+      </div>
+    </article>
+    <article>
+      <span class="step">02</span>
+      <div>
+        <h2>Partition vocabulary</h2>
+        <p>
+          The seed splits the vocabulary into a preferred green list and a
+          normal red list that changes with the context.
+        </p>
+      </div>
+    </article>
+    <article>
+      <span class="step">03</span>
+      <div>
+        <h2>Bias, then sample</h2>
+        <p>
+          Green tokens receive a small probability boost before ordinary
+          temperature and top-p sampling.
+        </p>
+      </div>
+    </article>
+    <article>
+      <span class="step">04</span>
+      <div>
+        <h2>Measure the signal</h2>
+        <p>
+          Detection rebuilds each green list and tests whether green choices
+          appear more often than chance predicts.
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <div class="facts">
+    <article>
+      <span class="fact-label">What stays private</span>
+      <strong>The secret detection key</strong>
+      <p>The key is entered locally and is never embedded in generated text.</p>
+    </article>
+    <article>
+      <span class="fact-label">What remains flexible</span>
+      <strong>Natural stochastic generation</strong>
+      <p>The same prompt and key can still produce different model responses.</p>
+    </article>
+    <article>
+      <span class="fact-label">What affects confidence</span>
+      <strong>Length and editing</strong>
+      <p>Longer text strengthens evidence; shortening or paraphrasing weakens it.</p>
+    </article>
+  </div>
+
+  <aside>
+    <span>Research context</span>
+    <p>
+      This educational implementation is inspired by the green/red-list
+      watermarking research of Kirchenbauer et al. and statistical techniques
+      associated with SynthID-Text. It is not proprietary production code from
+      Anthropic or Google.
+    </p>
+  </aside>
+</section>

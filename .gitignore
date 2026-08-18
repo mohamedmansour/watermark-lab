@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.webui-src/
+backend/native/
+frontend/dist/*
+!frontend/dist/.gitkeep
+*.pyc
